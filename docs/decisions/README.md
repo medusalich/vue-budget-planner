@@ -38,6 +38,7 @@ is in [0000-template.md](0000-template.md).
 - [0008](0008-demo-mode-shares-the-pages-of-live-mode.md) — Demo mode shares the pages of live mode
 - [0017](0017-live-changes-propagate-without-a-reload.md) — Live changes propagate without a reload
 - [0018](0018-the-demo-loader-waits.md) — The demo loader waits
+- [0059](0059-demo-data-moves-with-the-calendar.md) — Demo data moves with the calendar
 
 ### The data layer
 
@@ -158,3 +159,4 @@ is in [0000-template.md](0000-template.md).
 | 0056 | 2026-11-20 | accepted           | [The view follows a saved transaction into its month](0056-the-view-follows-a-saved-transaction-into-its-month.md)                   |
 | 0057 | 2026-11-20 | accepted           | [Focus moves to the label when its control goes](0057-focus-moves-to-the-label-when-its-control-goes.md)                             |
 | 0058 | 2026-11-20 | accepted           | [The framework speaks German](0058-the-framework-speaks-german.md)                                                                   |
+| 0059 | 2026-12-03 | accepted           | [Demo data moves with the calendar](0059-demo-data-moves-with-the-calendar.md)                                                       |
