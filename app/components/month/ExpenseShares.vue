@@ -1,11 +1,13 @@
 <template>
   <h2>Anteile der Ausgaben</h2>
-  <dl class="d-flex flex-column ga-2">
-    <div v-for="categoryExpense in categoryExpenses" :key="categoryExpense.category.id">
+  <dl class="expense-shares ga-2">
+    <div
+      v-for="categoryExpense in categoryExpenses"
+      :key="categoryExpense.category.id"
+      class="expense-share">
       <dt>{{ categoryExpense.category.name }}</dt>
-      <dd class="d-flex align-center ga-3">
+      <dd>
         <v-progress-linear
-          class="flex-grow-1"
           :model-value="calculateShareOfTotal(categoryExpense.cents, expenseTotalCents)"
           :max="1"
           :color="categoryExpense.category.color"
@@ -13,8 +15,8 @@
           height="8"
           rounded
           aria-hidden="true" />
-        <span class="expense-share-value text-no-wrap text-end tabular">
-          {{ formatShareOfTotal(categoryExpense.cents, expenseTotalCents) }}
+        <span class="text-no-wrap text-end tabular">
+          {{ formatShareInUnits(categoryExpense.cents, expenseTotalCents, shownUnits) }}
         </span>
       </dd>
     </div>
@@ -22,13 +24,35 @@
 </template>
 
 <script setup lang="ts">
-  import type { CategoryExpense } from '~/types';
+  import type { CategoryExpense, ExpenseShareUnit } from '~/types';
 
-  defineProps<{ categoryExpenses: CategoryExpense[]; expenseTotalCents: number }>();
+  defineProps<{
+    categoryExpenses: CategoryExpense[];
+    expenseTotalCents: number;
+    shownUnits: ExpenseShareUnit[];
+  }>();
 </script>
 
 <style scoped>
-  .expense-share-value {
-    min-width: 3.5em;
+  .expense-shares {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .expense-share {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .expense-share dt {
+    grid-column: 1 / -1;
+  }
+
+  .expense-share dd {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: center;
   }
 </style>

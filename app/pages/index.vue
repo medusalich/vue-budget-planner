@@ -18,18 +18,25 @@
       @deleted="focusNewTransactionButton" />
 
     <MonthSwitcher v-model="displayedMonth">
-      <ExpenseSharesControls v-if="lgAndUp" v-model="isExpenseSharesVisible" />
+      <ExpenseSharesControls
+        v-if="lgAndUp"
+        v-model="isExpenseSharesVisible"
+        v-model:shown-units="shownExpenseShareUnits" />
     </MonthSwitcher>
 
     <MonthTotalsOverview :totals="monthTotals" />
 
-    <ExpenseSharesControls v-if="!lgAndUp" v-model="isExpenseSharesVisible" />
+    <ExpenseSharesControls
+      v-if="!lgAndUp"
+      v-model="isExpenseSharesVisible"
+      v-model:shown-units="shownExpenseShareUnits" />
 
     <v-row>
       <v-col v-if="isExpenseSharesVisible" cols="12" lg="4" order-lg="last">
         <ExpenseShares
           :category-expenses="categoryExpenses"
-          :expense-total-cents="monthTotals.expenseCents" />
+          :expense-total-cents="monthTotals.expenseCents"
+          :shown-units="shownExpenseShareUnits" />
       </v-col>
 
       <v-col cols="12" lg="8">
@@ -45,6 +52,8 @@
 </template>
 
 <script setup lang="ts">
+  import type { ExpenseShareUnit } from '~/types';
+
   const { transactions, loadTransactions, isLoading } = useTransactions();
   const { categories, loadCategories } = useCategories();
 
@@ -54,6 +63,7 @@
   const { lgAndUp } = useDisplay();
   const pageMaxWidth = computed(() => (lgAndUp.value ? 1250 : 832));
   const isExpenseSharesVisible = ref(lgAndUp.value);
+  const shownExpenseShareUnits = ref<ExpenseShareUnit[]>(['percent']);
 
   const displayedMonth = ref(getIsoMonthOfIsoDate(formatDateAsIsoDate(new Date())));
 

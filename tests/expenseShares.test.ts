@@ -3,6 +3,7 @@ import {
   calculateShareOfTotal,
   formatShareOfTotal,
   calculateExpensesByCategory,
+  formatShareInUnits,
 } from '../app/utils/expenseShares';
 import type { Category, Transaction } from '../app/types';
 
@@ -109,5 +110,19 @@ describe('calculateExpensesByCategory', () => {
         [groceriesCategory],
       ),
     ).toEqual([{ category: groceriesCategory, cents: 4000 }]);
+  });
+});
+
+describe('formatShareInUnits', () => {
+  it('shows only the percentage when only percent is chosen', () => {
+    expect(formatShareInUnits(5826, 10000, ['percent'])).toBe('58\u00A0%');
+  });
+
+  it('shows only the amount when only euro is chosen', () => {
+    expect(formatShareInUnits(128000, 220992, ['euro'])).toBe('1.280,00\u00A0€');
+  });
+
+  it('shows the amount and the percentage when both are chosen', () => {
+    expect(formatShareInUnits(128000, 220992, ['percent', 'euro'])).toBe('1.280,00\u00A0€ · 58\u00A0%');
   });
 });

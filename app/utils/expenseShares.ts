@@ -1,4 +1,4 @@
-import type { Category, Transaction, CategoryExpense } from '~/types';
+import type { Category, Transaction, CategoryExpense, ExpenseShareUnit } from '~/types';
 
 /**
  * Returns the ratio of `cents` to `totalCents` (`0.25` for a quarter),
@@ -50,4 +50,23 @@ export function calculateExpensesByCategory(
 
       return { category, cents };
     });
+}
+
+/** Shows the chosen units, amount always first: `'1.280,00 € · 58 %'`. */
+export function formatShareInUnits(
+  cents: number,
+  totalCents: number,
+  shownUnits: ExpenseShareUnit[],
+): string {
+  const formattedValues: string[] = [];
+
+  if (shownUnits.includes('euro')) {
+    formattedValues.push(formatCentsAsEuro(cents));
+  }
+
+  if (shownUnits.includes('percent')) {
+    formattedValues.push(formatShareOfTotal(cents, totalCents));
+  }
+
+  return formattedValues.join(' · ');
 }

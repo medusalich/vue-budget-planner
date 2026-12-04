@@ -44,3 +44,5 @@ export interface CategoryExpense {
   category: Category;
   cents: number;
 }
+
+export type ExpenseShareUnit = 'percent' | 'euro';
