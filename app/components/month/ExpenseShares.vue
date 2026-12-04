@@ -15,8 +15,12 @@
           height="8"
           rounded
           aria-hidden="true" />
-        <span class="text-no-wrap text-end tabular">
+        <span class="text-no-wrap text-end tabular" aria-hidden="true">
           {{ formatShareInUnits(categoryExpense.cents, expenseTotalCents, shownUnits) }}
+        </span>
+        <span class="d-sr-only">
+          {{ formatCentsAsEuro(categoryExpense.cents) }},
+          {{ formatShareOfTotal(categoryExpense.cents, expenseTotalCents) }}
         </span>
       </dd>
     </div>
