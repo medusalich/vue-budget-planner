@@ -21,8 +21,10 @@
 
     <MonthTotalsOverview :totals="monthTotals" />
 
+    <ExpenseSharesControls v-model="isExpenseSharesVisible" />
+
     <v-row>
-      <v-col cols="12" lg="4" order-lg="last">
+      <v-col v-if="isExpenseSharesVisible" cols="12" lg="4" order-lg="last">
         <ExpenseShares
           :category-expenses="categoryExpenses"
           :expense-total-cents="monthTotals.expenseCents" />
@@ -49,6 +51,7 @@
 
   const { lgAndUp } = useDisplay();
   const pageMaxWidth = computed(() => (lgAndUp.value ? 1250 : 832));
+  const isExpenseSharesVisible = ref(lgAndUp.value);
 
   const displayedMonth = ref(getIsoMonthOfIsoDate(formatDateAsIsoDate(new Date())));
 
