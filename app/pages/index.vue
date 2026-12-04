@@ -21,6 +21,10 @@
 
     <MonthTotalsOverview :totals="monthTotals" />
 
+    <ExpenseShares
+      :category-expenses="categoryExpenses"
+      :expense-total-cents="monthTotals.expenseCents" />
+
     <TransactionList
       :month="displayedMonth"
       :has-any-transactions="transactions.length > 0"
@@ -50,6 +54,10 @@
   }
 
   const monthTotals = computed(() => calculateMonthTotals(transactionsInMonth.value, categories.value));
+
+  const categoryExpenses = computed(() =>
+    calculateExpensesByCategory(transactionsInMonth.value, categories.value),
+  );
 
   const selectedTransactionId = ref<string | null>(null);
   const isTransactionDialogOpen = ref(false);
