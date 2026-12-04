@@ -1,5 +1,5 @@
 <template>
-  <v-container>
+  <v-container :max-width="pageMaxWidth">
     <h1 class="text-h4 mb-4">Haushaltsbuch</h1>
 
     <v-btn
@@ -21,16 +21,22 @@
 
     <MonthTotalsOverview :totals="monthTotals" />
 
-    <ExpenseShares
-      :category-expenses="categoryExpenses"
-      :expense-total-cents="monthTotals.expenseCents" />
+    <v-row>
+      <v-col cols="12" lg="4" order-lg="last">
+        <ExpenseShares
+          :category-expenses="categoryExpenses"
+          :expense-total-cents="monthTotals.expenseCents" />
+      </v-col>
 
-    <TransactionList
-      :month="displayedMonth"
-      :has-any-transactions="transactions.length > 0"
-      :transactions="transactionsInMonth"
-      :is-loading="isLoading"
-      @select="showTransaction($event)" />
+      <v-col cols="12" lg="8">
+        <TransactionList
+          :month="displayedMonth"
+          :has-any-transactions="transactions.length > 0"
+          :transactions="transactionsInMonth"
+          :is-loading="isLoading"
+          @select="showTransaction($event)" />
+      </v-col>
+    </v-row>
   </v-container>
 </template>
 
@@ -40,6 +46,9 @@
 
   onMounted(loadTransactions);
   onMounted(loadCategories);
+
+  const { lgAndUp } = useDisplay();
+  const pageMaxWidth = computed(() => (lgAndUp.value ? 1250 : 832));
 
   const displayedMonth = ref(getIsoMonthOfIsoDate(formatDateAsIsoDate(new Date())));
 
