@@ -17,11 +17,13 @@
       @saved="showMonthOfBookedOn"
       @deleted="focusNewTransactionButton" />
 
-    <MonthSwitcher v-model="displayedMonth" />
+    <MonthSwitcher v-model="displayedMonth">
+      <ExpenseSharesControls v-if="lgAndUp" v-model="isExpenseSharesVisible" />
+    </MonthSwitcher>
 
     <MonthTotalsOverview :totals="monthTotals" />
 
-    <ExpenseSharesControls v-model="isExpenseSharesVisible" />
+    <ExpenseSharesControls v-if="!lgAndUp" v-model="isExpenseSharesVisible" />
 
     <v-row>
       <v-col v-if="isExpenseSharesVisible" cols="12" lg="4" order-lg="last">

@@ -59,6 +59,8 @@
       @click="showCurrentMonth">
       Heute
     </v-btn>
+    <v-spacer />
+    <slot />
   </div>
 </template>
 
