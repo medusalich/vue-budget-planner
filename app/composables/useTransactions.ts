@@ -16,6 +16,11 @@ function findTransactionOrReportMissing(transactionId: string) {
   return foundTransaction;
 }
 
+/**
+ * Every caller shares the same transactions, `isLoading` and `error`.
+ * The list stays sorted by `booked_on`, newest first; an unknown id sets `error`.
+ * Loads demo data with a short delay, like a real request.
+ */
 export function useTransactions() {
   const { signedInMemberId } = useSignedInMember();
 

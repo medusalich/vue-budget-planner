@@ -6,6 +6,10 @@ const isLoading = ref(false);
 const simulatedRequestMs = 150;
 const error = ref<Error | null>(null);
 
+/**
+ * Every caller shares the same accounts, `isLoading` and `error`.
+ * Loads demo data with a short delay, like a real request.
+ */
 export function useAccounts() {
   async function loadAccounts() {
     error.value = null;

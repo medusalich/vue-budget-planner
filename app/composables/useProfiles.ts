@@ -6,6 +6,10 @@ const isLoading = ref(false);
 const simulatedRequestMs = 150;
 const error = ref<Error | null>(null);
 
+/**
+ * Every caller shares the same profiles, `isLoading` and `error`.
+ * Loads demo data with a short delay, like a real request.
+ */
 export function useProfiles() {
   async function loadProfiles() {
     error.value = null;

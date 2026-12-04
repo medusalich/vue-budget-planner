@@ -6,6 +6,10 @@ const isLoading = ref(false);
 const simulatedRequestMs = 150;
 const error = ref<Error | null>(null);
 
+/**
+ * Every caller shares the same categories, `isLoading` and `error`.
+ * Loads the default categories with a short delay, like a real request.
+ */
 export function useCategories() {
   async function loadCategories() {
     error.value = null;
