@@ -1,11 +1,11 @@
 <template>
   <h2>Anteile der Ausgaben</h2>
-  <dl>
+  <dl class="d-flex flex-column ga-2">
     <div v-for="categoryExpense in categoryExpenses" :key="categoryExpense.category.id">
       <dt>{{ categoryExpense.category.name }}</dt>
-      <dd>
-        {{ formatShareOfTotal(categoryExpense.cents, expenseTotalCents) }}
+      <dd class="d-flex align-center ga-3">
         <v-progress-linear
+          class="flex-grow-1"
           :model-value="calculateShareOfTotal(categoryExpense.cents, expenseTotalCents)"
           :max="1"
           :color="categoryExpense.category.color"
@@ -13,6 +13,9 @@
           height="8"
           rounded
           aria-hidden="true" />
+        <span class="expense-share-value text-no-wrap text-end tabular">
+          {{ formatShareOfTotal(categoryExpense.cents, expenseTotalCents) }}
+        </span>
       </dd>
     </div>
   </dl>
@@ -23,3 +26,9 @@
 
   defineProps<{ categoryExpenses: CategoryExpense[]; expenseTotalCents: number }>();
 </script>
+
+<style scoped>
+  .expense-share-value {
+    min-width: 3.5em;
+  }
+</style>
