@@ -60,7 +60,7 @@ const salaryCategory: Category = {
 };
 
 describe('calculateExpensesByCategory', () => {
-  it('sums the expenses of a category', () => {
+  it('returns each expense category with its booked amount', () => {
     expect(calculateExpensesByCategory([groceriesTransaction], [groceriesCategory])).toEqual([
       { category: groceriesCategory, cents: 4000 },
     ]);

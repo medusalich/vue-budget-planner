@@ -20,6 +20,7 @@ export function parseAmountToCents(input: string): number | null {
   return Math.round(amount * 100);
 }
 
+/** Formats `1250` as `'12,50 €'`. Zero never gets a minus sign, not even as `-0`. */
 export function formatCentsAsEuro(cents: number): string {
   const euros = cents / 100;
 
@@ -30,6 +31,7 @@ export function formatCentsAsEuro(cents: number): string {
   }).format(euros);
 }
 
+/** Puts a minus before expenses and no plus before income; stored amounts are always positive. */
 export function formatCentsAsSignedEuro(cents: number, categoryType: CategoryType): string {
   return formatCentsAsEuro(categoryType === 'expense' ? -cents : cents);
 }

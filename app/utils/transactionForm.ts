@@ -9,6 +9,7 @@ export interface TransactionForm {
   enteredNote: string;
 }
 
+/** Reports whether any field holds a value; only `''` and `null` count as empty. */
 export function hasAnyEnteredValue(form: TransactionForm): boolean {
   return Object.values(form).some((value) => value !== null && value !== '');
 }

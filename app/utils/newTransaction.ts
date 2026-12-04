@@ -8,6 +8,7 @@ export interface EnteredTransactionFields {
   note: string;
 }
 
+/** Maps the entered fields to column names. An empty note becomes `null`, so "no note" is stored one way only. */
 export function buildNewTransaction(enteredFields: EnteredTransactionFields): NewTransaction {
   return {
     amount_cents: enteredFields.amountCents,
