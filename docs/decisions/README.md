@@ -72,6 +72,7 @@ is in [0000-template.md](0000-template.md).
 - [0055](0055-the-month-row-stays-on-one-line.md) — The month row stays on one line
 - [0057](0057-focus-moves-to-the-label-when-its-control-goes.md) — Focus moves to the label when its control goes
 - [0058](0058-the-framework-speaks-german.md) — The framework speaks German
+- [0062](0062-the-page-is-as-wide-as-its-content.md) — The page is as wide as its content
 
 ### The transaction list
 
@@ -84,6 +85,11 @@ is in [0000-template.md](0000-template.md).
 - [0049](0049-the-loading-state-is-announced-as-text.md) — The loading state is announced as text
 - [0051](0051-the-list-shows-one-month-at-a-time.md) — The list shows one month at a time
 - [0054](0054-the-month-totals-stand-above-the-list.md) — The month totals stand above the list
+
+### The expense shares
+
+- [0060](0060-every-expense-category-gets-a-bar-measured-against-the-whole.md) — Every expense category gets a bar measured against the whole
+- [0061](0061-the-shares-can-be-hidden-and-shown-in-percent-euros-or-both.md) — The shares can be hidden and shown in percent, euros or both
 
 ### The transaction dialog
 
@@ -160,3 +166,6 @@ is in [0000-template.md](0000-template.md).
 | 0057 | 2026-11-20 | accepted           | [Focus moves to the label when its control goes](0057-focus-moves-to-the-label-when-its-control-goes.md)                             |
 | 0058 | 2026-11-20 | accepted           | [The framework speaks German](0058-the-framework-speaks-german.md)                                                                   |
 | 0059 | 2026-12-03 | accepted           | [Demo data moves with the calendar](0059-demo-data-moves-with-the-calendar.md)                                                       |
+| 0060 | 2026-12-04 | accepted           | [Every expense category gets a bar measured against the whole](0060-every-expense-category-gets-a-bar-measured-against-the-whole.md) |
+| 0061 | 2026-12-04 | accepted           | [The shares can be hidden and shown in percent, euros or both](0061-the-shares-can-be-hidden-and-shown-in-percent-euros-or-both.md)  |
+| 0062 | 2026-12-04 | accepted           | [The page is as wide as its content](0062-the-page-is-as-wide-as-its-content.md)                                                     |
