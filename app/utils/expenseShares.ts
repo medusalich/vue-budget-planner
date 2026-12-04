@@ -1,4 +1,4 @@
-import type { Category, Transaction } from '~/types';
+import type { Category, Transaction, CategoryExpense } from '~/types';
 
 /**
  * Returns the ratio of `cents` to `totalCents` (`0.25` for a quarter),
@@ -33,7 +33,10 @@ export function formatShareOfTotal(cents: number, totalCents: number): string {
  * Returns one entry per expense category, in list order, with the booked `cents`.
  * Bookings with an unknown category are not counted.
  */
-export function calculateExpensesByCategory(transactions: Transaction[], categories: Category[]) {
+export function calculateExpensesByCategory(
+  transactions: Transaction[],
+  categories: Category[],
+): CategoryExpense[] {
   return categories
     .filter((category) => category.type === 'expense')
     .map((category) => {

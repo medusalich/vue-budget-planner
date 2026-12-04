@@ -39,3 +39,8 @@ export interface MonthTotals {
   expenseCents: number;
   balanceCents: number;
 }
+
+export interface CategoryExpense {
+  category: Category;
+  cents: number;
+}
