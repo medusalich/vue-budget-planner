@@ -1,3 +1,5 @@
+import type { Category, Transaction } from '~/types';
+
 /**
  * Returns the ratio of `cents` to `totalCents` (`0.25` for a quarter),
  * or `0` when `totalCents` is `0`.
@@ -25,4 +27,24 @@ export function formatShareOfTotal(cents: number, totalCents: number): string {
   }
 
   return new Intl.NumberFormat('de-DE', { style: 'percent' }).format(share);
+}
+
+/**
+ * Returns one entry per expense category, in list order, with the booked `cents`.
+ * Bookings with an unknown category are not counted.
+ */
+export function calculateExpensesByCategory(transactions: Transaction[], categories: Category[]) {
+  return categories
+    .filter((category) => category.type === 'expense')
+    .map((category) => {
+      let cents = 0;
+
+      for (const transaction of transactions) {
+        if (transaction.category_id === category.id) {
+          cents += transaction.amount_cents;
+        }
+      }
+
+      return { category, cents };
+    });
 }
